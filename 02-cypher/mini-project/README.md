@@ -52,7 +52,7 @@ ORDER BY TotalPlays DESC
 LIMIT 3
 ```
 
-## Graph Visualization
+## 📷 Graph Visualization
 
 ### 1. Database Schema (`CALL db.schema.visualization()`)
 ![Database Schema](./assets/01-schema-visualization.png)
@@ -61,7 +61,27 @@ LIMIT 3
 ![Full Populated Graph](./assets/02-full-graph.png)
 
 ### 3. Artist-Based Recommendation Path
-![Recommendation Path](./assets/03-recommendation-result.png)
+![Artist-Based Path](./assets/03-recommendation-result.png)
+
+### 4. Genre-Based Recommendation Path
+![Genre-Based Path](./assets/04-genre-based.png)
+
+### 5. Collaborative Filtering Path
+![Collaborative Filtering Path](./assets/05-collaborative.png)
+
+### 6. Platform Popularity Ranking Path
+> *Using the `WITH` clause to aggregate total plays, filter the Top 3 tracks, and return their connected listening paths (`p`) for graph rendering.*
+
+```cypher
+MATCH (:User)-[r:LISTENED]->(s:Song)
+WITH s, SUM(r.plays) AS TotalPlays
+ORDER BY TotalPlays DESC
+LIMIT 3
+MATCH p = (:User)-[:LISTENED]->(s)
+RETURN p
+```
+
+![Plataform Popularity Ranking Path Path](./assets/06-popularity.png)
 
 ## Key Learnings
 * **Avoiding Duplicate Nodes with `MERGE`:** Learned why using `MERGE` on full paths creates duplicate nodes when part of the pattern is missing, and how to solve it by merging individual nodes before relationships.
