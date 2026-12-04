@@ -1,0 +1,12 @@
+id;name;type1;type2;generation;height_m;weight_kg;is_legendary
+1;Bulbasaur;Grass;Poison;1;0.7;6.9;false
+2;Ivysaur;Grass;Poison;1;1.0;13.0;false
+3;Venusaur;Grass;Poison;1;2.0;100.0;false
+4;Charmander;Fire;;1;0.6;8.5;false
+5;Charmeleon;Fire;;1;1.1;19.0;false
+6;Charizard;Fire;Flying;1;1.7;90.5;false
+7;Squirtle;Water;;1;0.5;9.0;false
+8;Wartortle;Water;;1;1.0;22.5;false
+9;Blastoise;Water;;1;1.6;85.5;false
+25;Pikachu;Electric;;1;0.4;6.0;false
+26;Raichu;Electric;;1;0.8;30.0;false
